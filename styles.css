@@ -1,0 +1,286 @@
+/* =========================================
+   1. Base Reset & Variables
+   ========================================= */
+:root {
+  --bg-color: #f4f7fa;
+  --card-bg: #ffffff;
+  --primary-color: #0284c7;      /* Sky Blue */
+  --primary-dark: #0369a1;
+  --header-bg: #0f172a;          /* Deep Slate */
+  --text-main: #1e293b;
+  --text-muted: #475569;
+  --border-color: #e2e8f0;
+  --shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  line-height: 1.65;
+}
+
+/* Hide default <hr> tags since sections use card spacing */
+hr {
+  display: none;
+}
+
+/* =========================================
+   2. Header & Navigation
+   ========================================= */
+header {
+  background: linear-gradient(135deg, var(--header-bg) 0%, #1e293b 100%);
+  color: #ffffff;
+  text-align: center;
+  padding: 3rem 1.5rem 2.5rem;
+  border-bottom: 4px solid var(--primary-color);
+}
+
+header h1 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5rem;
+}
+
+header p {
+  color: #cbd5e1;
+  font-size: 1.05rem;
+  margin-bottom: 1.75rem;
+}
+
+header strong {
+  color: #38bdf8;
+}
+
+/* Navigation Bar */
+nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+nav a {
+  display: inline-block;
+  text-decoration: none;
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+nav a:hover {
+  background-color: var(--primary-color);
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   3. Main Layout & Sections
+   ========================================= */
+main {
+  max-width: 880px;
+  margin: 2.5rem auto;
+  padding: 0 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+section {
+  background-color: var(--card-bg);
+  padding: 2rem;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow);
+}
+
+h2 {
+  font-size: 1.5rem;
+  color: var(--header-bg);
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--border-color);
+}
+
+h3 {
+  font-size: 1.2rem;
+  color: var(--primary-dark);
+  margin-top: 1.75rem;
+  margin-bottom: 0.75rem;
+}
+
+p {
+  margin-bottom: 1rem;
+  color: var(--text-muted);
+}
+
+/* =========================================
+   4. Lists & Specifications
+   ========================================= */
+section ul,
+section ol {
+  margin-left: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+section li {
+  margin-bottom: 0.6rem;
+  padding-left: 0.25rem;
+}
+
+#specs ul {
+  list-style: none;
+  margin-left: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 0.75rem;
+}
+
+#specs ul li {
+  background-color: var(--bg-color);
+  padding: 0.85rem 1rem;
+  border-radius: 8px;
+  border-left: 4px solid var(--primary-color);
+  margin-bottom: 0;
+}
+
+#specs ol {
+  margin-left: 1.5rem;
+  color: var(--text-muted);
+}
+
+#specs ol li {
+  padding-left: 0.35rem;
+  margin-bottom: 0.65rem;
+}
+
+#specs ol li::marker {
+  color: var(--primary-color);
+  font-weight: 700;
+}
+
+/* =========================================
+   5. Flight Pictures & Video Media
+   ========================================= */
+#gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.25rem;
+}
+
+#gallery h2,
+#gallery > p {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
+}
+
+figure {
+  background-color: var(--bg-color);
+  padding: 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  margin-bottom: 0;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+figure:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+}
+
+figure img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+
+video {
+  width: 100%;
+  max-height: 460px;
+  background-color: #000000;
+  border-radius: 8px;
+  display: block;
+  margin: 0 auto;
+}
+
+figcaption {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+#video em {
+  display: block;
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+  color: #64748b;
+}
+
+/* =========================================
+   6. Helpful Links & Footer
+   ========================================= */
+#resources a {
+  color: var(--primary-color);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+#resources a:hover {
+  text-decoration: underline;
+  color: var(--primary-dark);
+}
+
+footer {
+  text-align: center;
+  padding: 2rem 1rem;
+  background-color: var(--header-bg);
+  color: #94a3b8;
+  margin-top: 3rem;
+}
+
+footer p {
+  color: #94a3b8;
+  margin-bottom: 0.5rem;
+}
+
+footer a {
+  color: #38bdf8;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* =========================================
+   7. Mobile Responsiveness
+   ========================================= */
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 1.7rem;
+  }
+
+  section {
+    padding: 1.4rem;
+  }
+}
